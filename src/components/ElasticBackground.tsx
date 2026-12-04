@@ -96,6 +96,11 @@ export const ElasticBackground: React.FC<ElasticBackgroundProps> = ({
   const hoverForce = 0.025; // force of hover nudge (subtler)
 
   useEffect(() => {
+    if (!showGrid && !enableSnake) {
+      document.body.style.overflow = '';
+      return;
+    }
+
     const bgCanvas = bgCanvasRef.current;
     const fgCanvas = fgCanvasRef.current;
     if (!bgCanvas || !fgCanvas) return;
@@ -993,7 +998,11 @@ export const ElasticBackground: React.FC<ElasticBackgroundProps> = ({
         cancelAnimationFrame(animationFrameRef.current);
       }
     };
-  }, []);
+  }, [showGrid, enableSnake]);
+
+  if (!showGrid && !enableSnake) {
+    return null;
+  }
 
   return (
     <>

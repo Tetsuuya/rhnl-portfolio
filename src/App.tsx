@@ -37,7 +37,7 @@ function App() {
   }, []);
 
   const pillShell = scrolled
-    ? 'bg-[#0b0d14]/80 backdrop-blur-xl border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)] rounded-full'
+    ? 'bg-[#0b0d14]/95 md:bg-[#0b0d14]/80 md:backdrop-blur-xl border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)] rounded-full'
     : 'bg-transparent border-transparent rounded-2xl';
 
   useEffect(() => {
@@ -90,19 +90,9 @@ function App() {
   }, [sidebarOpen]);
 
   return (
-    <div className="min-h-screen w-full relative text-white overflow-x-hidden bg-[#07080c]">
-      {/* Sleek Minimal Ambient Glow Background */}
+    <div className="min-h-screen w-full relative text-white overflow-x-clip bg-[#07080c]">
+      {/* Sleek Minimal Ambient Glow + Faded Dot Grid Background */}
       <AmbientBackground />
-
-      {/* Dot pattern: above the page background, below all content; fades toward the screen edges */}
-      <div
-        aria-hidden
-        className="fixed inset-0 z-0 pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)]"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px)',
-          backgroundSize: '22px 22px',
-        }}
-      />
 
       {/* Background Engine (Snake disabled, code preserved) */}
       <ElasticBackground currentView={currentView} showGrid={false} enableSnake={false} />
@@ -116,6 +106,7 @@ function App() {
           display: 'flex',
           flexDirection: 'column',
           position: 'relative',
+          zIndex: 1,
         }}
       >
         {/* Navigation Bar - Desktop */}
@@ -192,7 +183,7 @@ function App() {
       {/* Overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden transition-opacity duration-300"
+          className="fixed inset-0 bg-black/65 z-40 md:hidden transition-opacity duration-300"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -201,8 +192,9 @@ function App() {
       <aside
         id="mobile-menu"
         aria-label="Site navigation"
-        className={`sidebar fixed top-0 right-0 h-full w-64 sm:w-80 bg-black/95 backdrop-blur-md z-50 transform transition-transform duration-300 ease-in-out md:hidden ${
-          sidebarOpen ? 'translate-x-0' : 'translate-x-full'
+        aria-hidden={!sidebarOpen}
+        className={`sidebar fixed top-0 right-0 h-full w-64 sm:w-80 bg-[#07080c]/98 z-50 transform transition-[transform,visibility] duration-300 ease-in-out md:hidden ${
+          sidebarOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'
         }`}
       >
         <div className="flex flex-col h-full p-6">

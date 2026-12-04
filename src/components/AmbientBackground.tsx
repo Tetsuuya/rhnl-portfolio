@@ -4,6 +4,11 @@ export const AmbientBackground: React.FC = () => {
   const cursorOrbRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Skip mouse-tracking light completely on touch / mobile devices
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return;
+    }
+
     let animationFrameId: number;
     const handleMouseMove = (e: MouseEvent) => {
       cancelAnimationFrame(animationFrameId);
@@ -23,32 +28,29 @@ export const AmbientBackground: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none -z-50 overflow-hidden bg-[#07080c] will-change-transform">
-      {/* Primary Atmospheric Ambient Orbs */}
-      {/* Soft Cyan Ambient Glow (Hero right - highlights profile ring) */}
-      <div 
-        className="absolute -top-[10%] right-[5%] w-[550px] sm:w-[650px] h-[550px] sm:h-[650px] rounded-full bg-radial from-cyan-500/10 via-blue-600/5 to-transparent blur-[90px] sm:blur-[120px] pointer-events-none" 
-      />
-
-      {/* Soft Purple/Indigo Glow (Hero left - complements headline and cards) */}
-      <div 
-        className="absolute top-[20%] -left-[10%] w-[450px] sm:w-[550px] h-[450px] sm:h-[550px] rounded-full bg-radial from-purple-600/8 via-indigo-600/4 to-transparent blur-[90px] sm:blur-[130px] pointer-events-none" 
-      />
-
-      {/* Deep Center Ambient Glow */}
-      <div 
-        className="absolute top-[60%] right-[25%] w-[480px] sm:w-[600px] h-[480px] sm:h-[600px] rounded-full bg-radial from-blue-500/6 via-cyan-500/3 to-transparent blur-[100px] sm:blur-[140px] pointer-events-none" 
-      />
-
-      {/* Subtle Bottom Ambient Glow for lower sections */}
-      <div 
-        className="absolute bottom-[-15%] left-[20%] w-[500px] sm:w-[700px] h-[400px] sm:h-[500px] rounded-full bg-radial from-violet-600/6 via-fuchsia-600/3 to-transparent blur-[100px] sm:blur-[150px] pointer-events-none" 
-      />
-
-      {/* Subtle Interactive Cursor Light (0 React Re-renders, pure GPU translate3d) */}
+    <div
+      aria-hidden
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#07080c]"
+      style={{
+        backgroundImage: [
+          'radial-gradient(600px circle at 85% 8%, rgba(6, 182, 212, 0.08), transparent 70%)',
+          'radial-gradient(520px circle at 8% 28%, rgba(147, 51, 234, 0.06), transparent 70%)',
+          'radial-gradient(560px circle at 70% 68%, rgba(59, 130, 246, 0.05), transparent 70%)',
+          'radial-gradient(560px circle at 28% 92%, rgba(124, 58, 237, 0.05), transparent 70%)',
+          'radial-gradient(ellipse at center, transparent 35%, #07080c 85%)',
+          'radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px)',
+        ].join(', '),
+        backgroundSize: '100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px',
+      }}
+    >
+      {/* Subtle Interactive Cursor Light on desktop only (zero filter:blur texture overhead) */}
       <div
         ref={cursorOrbRef}
-        className="fixed top-0 left-0 w-[400px] h-[400px] -ml-[200px] -mt-[200px] rounded-full bg-radial from-cyan-400/[0.04] via-blue-500/[0.02] to-transparent blur-[70px] opacity-0 pointer-events-none transition-opacity duration-300 will-change-transform"
+        className="hidden md:block fixed top-0 left-0 w-[400px] h-[400px] -ml-[200px] -mt-[200px] rounded-full opacity-0 pointer-events-none transition-opacity duration-300"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(34, 211, 238, 0.045) 0%, rgba(59, 130, 246, 0.02) 40%, transparent 70%)',
+        }}
       />
     </div>
   );

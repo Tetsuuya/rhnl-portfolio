@@ -76,6 +76,7 @@ const LandingPage = () => {
             const progress = Math.min(Math.max(rawProgress, 0), 1);
 
             const insetVal = (1 - progress) * 100;
+            curtainLayerRef.current.style.visibility = progress > 0 ? 'visible' : 'hidden';
             curtainLayerRef.current.style.clipPath = `inset(${insetVal}% 0 0 0)`;
             curtainBeamRef.current.style.top = `${insetVal}%`;
             curtainBeamRef.current.style.opacity = progress > 0.02 && progress < 0.98 ? '1' : '0';
@@ -106,9 +107,21 @@ const LandingPage = () => {
     <>
       <div className="container mx-auto px-4 sm:px-6 md:px-8 pt-4 sm:pt-8 md:pt-12 max-w-7xl relative">
         {/* Hero (original layout) */}
-        {/* Soft atmospheric ambient glow */}
-        <div className="absolute top-1/4 right-10 w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] bg-radial from-cyan-500/10 via-blue-500/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
-        <div className="absolute top-1/3 left-0 w-[300px] h-[300px] bg-radial from-purple-500/5 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
+        {/* Soft atmospheric ambient glow (zero filter:blur texture overhead) */}
+        <div
+          aria-hidden
+          className="absolute top-1/4 right-10 w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-full pointer-events-none -z-10"
+          style={{
+            background: 'radial-gradient(circle, rgba(6, 182, 212, 0.09) 0%, rgba(59, 130, 246, 0.04) 40%, transparent 70%)',
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute top-1/3 left-0 w-[300px] h-[300px] rounded-full pointer-events-none -z-10"
+          style={{
+            background: 'radial-gradient(circle, rgba(168, 85, 247, 0.06) 0%, transparent 70%)',
+          }}
+        />
 
         <div id="hero-content" className="flex flex-col lg:flex-row items-center justify-center lg:justify-between min-h-[calc(100svh-6rem)] lg:min-h-[calc(100vh-220px)] gap-6 sm:gap-10 lg:gap-16 xl:gap-24 mb-8 sm:mb-12 lg:mb-16">
           {/* Right Content Area (Top on mobile, Right on desktop) - Profile Picture */}
@@ -123,13 +136,13 @@ const LandingPage = () => {
                     alt="Rhenel" 
                     fetchPriority="high"
                     loading="eager"
-                    decoding="sync"
+                    decoding="async"
                     className="w-full h-full object-cover object-center pointer-events-none relative z-10 sepia-[0.25] saturate-[0.88] contrast-[1.12] brightness-[0.96]"
                     draggable={false}
                   />
                   {/* Subtle warm film vignette and tone overlay */}
-                  <div className="absolute inset-0 pointer-events-none z-20 rounded-2xl bg-radial from-transparent via-black/10 to-black/45 mix-blend-multiply" />
-                  <div className="absolute inset-0 pointer-events-none z-20 rounded-2xl bg-amber-500/5 mix-blend-color" />
+                  <div className="absolute inset-0 pointer-events-none z-20 rounded-2xl bg-radial from-transparent via-black/10 to-black/45" />
+                  <div className="absolute inset-0 pointer-events-none z-20 rounded-2xl bg-amber-500/[0.04]" />
                 </div>
               </div>
 
@@ -515,7 +528,7 @@ const LandingPage = () => {
           </p>
 
           {/* Email Showcase Box with Copy Button */}
-          <div className="inline-flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 p-2 sm:p-2.5 bg-white/5 rounded-2xl sm:rounded-full border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.4)] max-w-xl mx-auto mb-6 sm:mb-8 backdrop-blur-md w-full sm:w-auto">
+          <div className="inline-flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 p-2 sm:p-2.5 bg-white/[0.06] md:bg-white/5 rounded-2xl sm:rounded-full border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.4)] max-w-xl mx-auto mb-6 sm:mb-8 md:backdrop-blur-md w-full sm:w-auto">
             <div className="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2">
               <svg className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -575,9 +588,10 @@ const LandingPage = () => {
         {/* ======================================================== */}
         <div 
           ref={curtainLayerRef}
-          className="absolute inset-0 bg-gradient-to-b from-[#d8dce6] via-[#cbd2de] to-[#c2c8d5] z-10 flex flex-col justify-center overflow-hidden py-14 sm:py-24 md:py-32 pointer-events-auto will-change-[clip-path]"
+          className="absolute inset-0 bg-gradient-to-b from-[#d8dce6] via-[#cbd2de] to-[#c2c8d5] z-10 flex flex-col justify-center overflow-hidden py-14 sm:py-24 md:py-32 pointer-events-auto"
           style={{
             clipPath: 'inset(100% 0 0 0)',
+            visibility: 'hidden',
           }}
         >
           {/* Subtle Architectural Dot Grid Pattern on Canvas */}
@@ -589,8 +603,14 @@ const LandingPage = () => {
             }}
           />
 
-          {/* Soft, Non-Glaring Ambient Radial Highlight */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-white/20 rounded-full blur-3xl pointer-events-none" />
+          {/* Soft, Non-Glaring Ambient Radial Highlight (zero blur texture overhead) */}
+          <div
+            aria-hidden
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full pointer-events-none"
+            style={{
+              background: 'radial-gradient(ellipse at center, rgba(255, 255, 255, 0.28) 0%, transparent 70%)',
+            }}
+          />
 
           {/* Light Theme Content */}
           <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-5xl relative z-10 text-center">
@@ -614,7 +634,7 @@ const LandingPage = () => {
             </p>
 
             {/* Email Showcase Box with Copy Button */}
-            <div className="inline-flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 p-2 sm:p-2.5 bg-white/85 rounded-2xl sm:rounded-full border border-gray-400/40 shadow-[0_12px_40px_rgba(0,0,0,0.08)] hover:shadow-[0_16px_50px_rgba(0,0,0,0.12)] transition-all duration-300 max-w-xl mx-auto mb-6 sm:mb-8 w-full sm:w-auto backdrop-blur-sm">
+            <div className="inline-flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 p-2 sm:p-2.5 bg-white/90 md:bg-white/85 rounded-2xl sm:rounded-full border border-gray-400/40 shadow-[0_12px_40px_rgba(0,0,0,0.08)] hover:shadow-[0_16px_50px_rgba(0,0,0,0.12)] transition-all duration-300 max-w-xl mx-auto mb-6 sm:mb-8 w-full sm:w-auto md:backdrop-blur-sm">
               <div className="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2">
                 <svg className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -671,7 +691,7 @@ const LandingPage = () => {
         {/* Luminous Leading Edge Beam on the Rising Curtain */}
         <div 
           ref={curtainBeamRef}
-          className="absolute inset-x-0 z-20 pointer-events-none transition-opacity duration-150 will-change-[top,opacity]"
+          className="absolute inset-x-0 z-20 pointer-events-none transition-opacity duration-150"
           style={{
             top: '100%',
             opacity: 0,

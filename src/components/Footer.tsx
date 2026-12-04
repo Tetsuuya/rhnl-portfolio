@@ -2,10 +2,18 @@ import logo from '../assets/R.svg';
 
 const Footer = () => {
   return (
-    <footer className="w-full mt-16 md:mt-24 border-t border-white/10 bg-black/80 backdrop-blur-md relative overflow-hidden">
-      {/* Subtle background glow */}
-      <div className="absolute top-0 right-1/4 w-72 h-72 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+    <footer className="w-full mt-16 md:mt-24 border-t border-white/10 bg-[#05060a]/95 md:bg-black/80 md:backdrop-blur-md relative overflow-hidden">
+      {/* Subtle background glow (zero blur filter texture overhead) */}
+      <div
+        aria-hidden
+        className="absolute top-0 right-1/4 w-72 h-72 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(6, 182, 212, 0.05) 0%, transparent 70%)' }}
+      />
+      <div
+        aria-hidden
+        className="absolute bottom-0 left-1/4 w-72 h-72 rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(6, 182, 212, 0.05) 0%, transparent 70%)' }}
+      />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 py-12 md:py-16 max-w-7xl relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12 border-b border-white/5 pb-12">

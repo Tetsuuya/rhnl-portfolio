@@ -1,8 +1,10 @@
-html {
-  /* Reserve scrollbar gutter at all times — prevents the 17px layout shift
-     when body overflow is restored after the snake intro, which was causing the flicker */
-  scrollbar-gutter: stable;
-  overflow-y: scroll;
+@media (min-width: 768px) {
+  html {
+    /* Reserve desktop scrollbar gutter at all times — prevents the 17px layout shift
+       when body overflow is restored after the snake intro */
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+  }
 }
 
 :root {
@@ -302,6 +304,31 @@ body {
 :focus-visible {
   outline: 2px solid #67e8f9;
   outline-offset: 2px;
+}
+
+/* Prevent iOS WebKit GPU memory crashes (Sad Tab) caused by stacked CABackdropLayers */
+@media (max-width: 767px) {
+  .glass-3d,
+  .glass-3d-disc,
+  .glass-3d-pill,
+  .glass-3d-input {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: none;
+  }
+
+  .glass-3d {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(20, 24, 38, 0.88) 35%,
+      rgba(10, 13, 22, 0.95) 100%
+    );
+  }
+
+  .glass-3d-input {
+    background: rgba(8, 11, 19, 0.92);
+  }
 }
 
 /* Respect the OS "reduce motion" setting */

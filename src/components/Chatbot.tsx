@@ -162,7 +162,7 @@ const Chatbot = () => {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-50 flex items-center gap-2.5 pl-1.5 pr-1.5 sm:pr-4 py-1.5 rounded-full bg-[#0b0d14]/90 backdrop-blur-xl border border-white/15 hover:border-white/30 text-white shadow-[0_12px_40px_rgba(0,0,0,0.6)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group"
+          className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-50 flex items-center gap-2.5 pl-1.5 pr-1.5 sm:pr-4 py-1.5 rounded-full bg-[#0b0d14]/95 sm:bg-[#0b0d14]/90 sm:backdrop-blur-xl border border-white/15 hover:border-white/30 text-white shadow-[0_12px_40px_rgba(0,0,0,0.6)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group"
           aria-label="Open chat assistant"
         >
           <Avatar size="w-10 h-10" />
