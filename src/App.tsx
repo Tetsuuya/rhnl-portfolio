@@ -72,7 +72,7 @@ function App() {
   }, [menuOpen]);
 
   return (
-    <div className="min-h-svh flex flex-col bg-ground text-paper text-[17px] leading-normal overflow-x-clip">
+    <div className="min-h-svh flex flex-col bg-ground text-paper text-base leading-normal overflow-x-clip">
       <header
         className={`sticky top-0 bg-ground border-b ${scrolled || menuOpen ? 'border-line' : 'border-transparent'} ${
           menuOpen ? 'z-[56]' : 'z-40'
@@ -80,10 +80,10 @@ function App() {
       >
         <div className="wrap flex items-center justify-between gap-6 py-3 md:py-0 md:h-[calc(var(--header)-1px)]">
           <a href="#home" aria-label="Rhenel Sajol, home" className="block py-2 pr-2">
-            <img src={logo} alt="" width={30} height={30} className="block h-[30px] w-auto" draggable={false} />
+            <img src={logo} alt="" width={26} height={26} className="block h-[26px] w-auto" draggable={false} />
           </a>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-8">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => {
               const isActive = currentView === link.view;
               return (

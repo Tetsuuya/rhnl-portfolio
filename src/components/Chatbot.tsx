@@ -156,7 +156,7 @@ const Chatbot = () => {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 px-4 py-3 sm:px-5 rounded-full bg-bar-2 hover:bg-bar-1 text-paper text-[15px] sm:text-base leading-tight font-semibold cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 px-4 py-2.5 rounded-full bg-bar-2 hover:bg-bar-1 text-paper text-[15px] leading-tight font-semibold cursor-pointer"
           aria-label="Ask about me: open the chat assistant"
         >
           Ask about me
@@ -168,7 +168,7 @@ const Chatbot = () => {
         <div
           role="dialog"
           aria-label="Chat assistant"
-          className="fixed inset-0 sm:inset-auto sm:bottom-8 sm:right-8 sm:w-[420px] sm:h-[620px] sm:max-h-[calc(100vh-4rem)] z-[60] flex flex-col overflow-hidden bg-ground text-base leading-normal sm:border sm:border-field sm:rounded-2xl"
+          className="fixed inset-0 sm:inset-auto sm:bottom-8 sm:right-8 sm:w-[380px] sm:h-[560px] sm:max-h-[calc(100vh-4rem)] z-[60] flex flex-col overflow-hidden bg-ground text-base leading-normal sm:border sm:border-field sm:rounded-2xl"
         >
           {/* Header */}
           <div className="pl-5 pr-3 py-3 border-b border-line flex items-center justify-between gap-3">
@@ -201,7 +201,7 @@ const Chatbot = () => {
           <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5 min-h-0 no-scrollbar">
             {messages.length === 0 ? (
               <div className="min-h-full flex flex-col justify-end">
-                <img src={portrait} alt="" width={1400} height={1200} className="block w-[180px] h-auto" draggable={false} />
+                <img src={portrait} alt="" width={1400} height={1200} className="block w-[150px] h-auto" draggable={false} />
                 <div className="border-t border-line pt-4 pb-3">
                   <p>I can answer questions about Rhenel’s projects, skills and experience. Try one of these:</p>
                 </div>

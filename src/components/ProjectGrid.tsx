@@ -1,18 +1,18 @@
-import type { ReactNode } from 'react';
 import type { Project } from '../data/projects';
 import { siteData } from '../data/siteData';
+import { HOME_TEXT } from '../config/site';
 import { firstSentence } from '../utils/firstSentence';
 
-const GRID = 'grid gap-x-8 gap-y-12 grid-cols-[repeat(auto-fill,minmax(min(100%,420px),1fr))]';
+// Three across on computers, two on tablets, one on phones
+const GRID = 'grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3';
 const SHOT = 'block w-full aspect-[2.04] rounded-lg border border-bar-1 bg-line/50';
 
-// Home page: three across on computers, with screenshots sized so two rows fit one screen
-const FIT_GRID = `${GRID} lg:grid-cols-3 lg:gap-y-7`;
-const FIT_SHOT = `${SHOT} lg:aspect-auto lg:h-[clamp(150px,calc((100svh-590px)/2),185px)]`;
+// Home page: on computers, screenshots are sized so two rows fit one screen
+const FIT_GRID = `${GRID} lg:gap-y-7`;
+const FIT_SHOT = `${SHOT} lg:aspect-auto lg:h-[clamp(130px,calc((100svh-390px)/2),172px)]`;
 
 // How wide the screenshots show, so browsers can pick the right copy
-const SIZES = '(min-width: 62rem) 584px, calc(100vw - 48px)';
-const FIT_SIZES = '(min-width: 64rem) 380px, (min-width: 62rem) 460px, calc(100vw - 48px)';
+const SIZES = '(min-width: 64rem) 350px, (min-width: 40rem) calc(50vw - 38px), calc(100vw - 48px)';
 
 const isGitHub = (url: string) => /^https?:\/\/(www\.)?github\.com\//.test(url);
 
@@ -23,14 +23,11 @@ interface ProjectGridProps {
   /** Show the whole description, the stats and separate links */
   detailed?: boolean;
   headingLevel?: 'h2' | 'h3';
-  /** Extra item after the last project */
-  children?: ReactNode;
 }
 
-const ProjectGrid = ({ projects, loading, placeholders = 4, detailed = false, headingLevel: Heading = 'h3', children }: ProjectGridProps) => {
+const ProjectGrid = ({ projects, loading, placeholders = 4, detailed = false, headingLevel: Heading = 'h3' }: ProjectGridProps) => {
   const grid = detailed ? GRID : FIT_GRID;
   const shot = detailed ? SHOT : FIT_SHOT;
-  const text = detailed ? '' : 'lg:text-base';
 
   if (loading) {
     return (
@@ -38,9 +35,8 @@ const ProjectGrid = ({ projects, loading, placeholders = 4, detailed = false, he
         {Array.from({ length: placeholders }, (_, i) => (
           <div key={i}>
             <div className={shot} />
-            <div className="mt-5 h-5 w-1/3 rounded-full bg-line/50" />
-            <div className="mt-3 h-4 w-4/5 rounded-full bg-line/50" />
-            <div className="mt-3 mb-1 h-4 w-1/2 rounded-full bg-line/50" />
+            <div className="mt-3 h-5 w-1/3 rounded-full bg-line/50" />
+            <div className="mt-2 h-4 w-4/5 rounded-full bg-line/50" />
           </div>
         ))}
       </div>
@@ -63,7 +59,7 @@ const ProjectGrid = ({ projects, loading, placeholders = 4, detailed = false, he
               <img
                 src={siteData?.images[project.image]?.src ?? project.image}
                 srcSet={siteData?.images[project.image]?.srcSet}
-                sizes={detailed ? SIZES : FIT_SIZES}
+                sizes={SIZES}
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -74,7 +70,7 @@ const ProjectGrid = ({ projects, loading, placeholders = 4, detailed = false, he
             ) : (
               <div className={shot} />
             )}
-            <Heading className="mt-3.5 text-[22px] leading-snug font-bold">
+            <Heading className="mt-2.5 text-[17px] leading-snug font-bold">
               {/* The link's ::after covers the whole item, so the screenshot is clickable too */}
               <a
                 href={liveUrl ?? project.html_url}
@@ -86,15 +82,15 @@ const ProjectGrid = ({ projects, loading, placeholders = 4, detailed = false, he
               </a>
             </Heading>
             {project.description && (
-              <p className={`mt-0.5 max-w-[62ch] whitespace-pre-line ${text}`}>
-                {detailed ? project.description : firstSentence(project.description)}
+              <p className={`mt-0.5 text-[15px] ${detailed ? 'whitespace-pre-line' : 'line-clamp-2'}`}>
+                {detailed ? project.description : HOME_TEXT[project.name] ?? firstSentence(project.description)}
               </p>
             )}
             {project.techStack && project.techStack.length > 0 && (
-              <p className={`mt-0.5 text-muted ${text}`}>{project.techStack.join(', ')}</p>
+              <p className={`text-[15px] text-muted ${detailed ? 'mt-1' : 'truncate'}`}>{project.techStack.join(', ')}</p>
             )}
             {detailed && (
-              <p className="mt-1 flex flex-wrap items-center gap-x-7">
+              <p className="mt-1 flex flex-wrap items-center gap-x-6 text-[15px]">
                 {liveUrl && (
                   <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="link relative py-2">
                     Live site
@@ -111,7 +107,6 @@ const ProjectGrid = ({ projects, loading, placeholders = 4, detailed = false, he
           </li>
         );
       })}
-      {children}
     </ul>
   );
 };

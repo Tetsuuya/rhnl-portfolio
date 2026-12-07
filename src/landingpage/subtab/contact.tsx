@@ -89,7 +89,7 @@ const Contact = () => {
   };
 
   const fieldClass = (field: FieldName) =>
-    `w-full px-4 py-3 rounded-lg bg-transparent border text-paper placeholder-muted/70 focus:border-bar-4 ${
+    `w-full px-3.5 py-2.5 rounded-lg bg-transparent border text-paper placeholder-muted/70 focus:border-bar-4 ${
       errors[field] ? 'border-red-300' : 'border-field'
     }`;
 
@@ -116,23 +116,23 @@ const Contact = () => {
   const messageLength = formData.message.trim().length;
 
   return (
-    <div className="wrap py-10 sm:py-16">
-      <BarsHeading word="talk" as="h1" className="mb-7" />
-      <p className="mb-12 max-w-[62ch] text-[19px]">
+    <div className="wrap py-10 sm:py-12">
+      <BarsHeading word="talk" as="h1" className="mb-4" />
+      <p className="mb-8 max-w-[62ch] text-[17px]">
         Have a question or want to work together? Feel free to get in touch with me.
       </p>
 
-      <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-20">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
         {sent ? (
           <div role="status">
-            <h2 className="text-[28px] leading-tight font-bold">Message sent</h2>
+            <h2 className="text-[22px] leading-tight font-bold">Message sent</h2>
             <p className="mt-2 mb-3">Thanks for reaching out. I usually reply within 1–2 days.</p>
             <button type="button" onClick={() => setSent(false)} className="link py-2">
               Send another message
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="relative space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="relative space-y-4">
             {submitError && (
               <div role="alert" className="p-4 rounded-lg border border-red-300 text-red-200">
                 {submitError}
@@ -153,7 +153,7 @@ const Contact = () => {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="contact-name" className="block font-medium mb-1.5">
                   Name
@@ -216,7 +216,7 @@ const Contact = () => {
               </div>
               <textarea
                 {...fieldA11y('message')}
-                rows={6}
+                rows={5}
                 maxLength={CONTACT_LIMITS.message.max}
                 placeholder="Tell me a bit about the role or project…"
                 className={`${fieldClass('message')} block resize-y`}
@@ -236,20 +236,20 @@ const Contact = () => {
         )}
 
         <dl>
-          <div className="py-5 border-t border-line">
+          <div className="py-3.5 border-t border-line">
             <dt className="text-muted">Email</dt>
             <dd><a href={`mailto:${SITE.email}`} className="link wrap-anywhere">{SITE.email}</a></dd>
           </div>
-          <div className="py-5 border-t border-line">
+          <div className="py-3.5 border-t border-line">
             <dt className="text-muted">Phone</dt>
             <dd><a href={`tel:${SITE.phone}`} className="link">{SITE.phone}</a></dd>
           </div>
-          <div className="py-5 border-t border-line">
+          <div className="py-3.5 border-t border-line">
             <dt className="text-muted">Location</dt>
             <dd>{SITE.location}</dd>
             <dd className="text-muted">University of Science and Technology of Southern Philippines</dd>
           </div>
-          <div className="py-5 border-t border-line">
+          <div className="py-3.5 border-t border-line">
             <dt className="text-muted">Available for</dt>
             <dd>Freelance, web development projects, QA testing</dd>
           </div>

@@ -6,8 +6,8 @@ const Projects = () => {
   const { repos, loading, error } = useGitHubRepos();
 
   return (
-    <div className="wrap py-10 sm:py-16">
-      <BarsHeading word="projects" as="h1" className="mb-10" />
+    <div className="wrap py-10 sm:py-12">
+      <BarsHeading word="projects" as="h1" className="mb-7" />
       {error ? (
         <p role="alert">{error}</p>
       ) : !loading && repos.length === 0 ? (
