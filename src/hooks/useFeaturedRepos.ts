@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react';
 import type { Project } from '../data/projects';
 import { projectService } from '../services/projectService';
+import { ALWAYS_ON_HOME, HOME_ORDER } from '../config/site';
+
+const homeRank = (project: Project) => {
+  const rank = HOME_ORDER.indexOf(project.name);
+  return rank === -1 ? HOME_ORDER.length : rank;
+};
 
 interface UseFeaturedReposReturn {
   featuredRepos: Project[];
@@ -20,7 +26,9 @@ export const useFeaturedRepos = (): UseFeaturedReposReturn => {
         setLoading(true);
         const data = await projectService.fetchProjects();
         if (isMounted) {
-          const featured = data.filter((project) => project.featured);
+          const featured = data
+            .filter((project) => project.featured || ALWAYS_ON_HOME.includes(project.name))
+            .sort((a, b) => homeRank(a) - homeRank(b));
           setFeaturedRepos(featured);
           setError(null);
         }

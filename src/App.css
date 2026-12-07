@@ -1,13 +1,88 @@
 @import "tailwindcss";
 
-.responsive-background {
-  background-size: 300%;
-  background-attachment: scroll;
+:root {
+  /* Header height from 768px up, hairline included */
+  --header: 79px;
 }
 
-@media (min-width: 768px) {
-  .responsive-background {
-    background-size: 210%;
-    background-attachment: fixed;
+@theme {
+  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* Page colors */
+  --color-ground: #0a0c12;
+  --color-paper: #f3f7ff;
+  --color-muted: #9aa8c7;
+  --color-line: #232b40;
+  --color-field: #5a6788;
+
+  /* The portrait's bar tones, dark to light (the lightest is paper) */
+  --color-bar-1: #2a4188;
+  --color-bar-2: #3d5fb5;
+  --color-bar-3: #5f86d8;
+  --color-bar-4: #a5c0f5;
+}
+
+@layer components {
+  /* Page column: 1200px of content plus side padding */
+  .wrap {
+    width: 100%;
+    max-width: 1248px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  /* Home page: on computers each section fills one screen below the header. It's a minimum,
+     so longer content still grows, and very tall monitors stop at 1040px. */
+  @media (min-width: 1024px) {
+    .screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: min(calc(100svh - var(--header)), 1040px);
+    }
+  }
+
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    cursor: pointer;
+  }
+
+  .link:hover,
+  .nav-link:hover {
+    color: var(--color-bar-4);
+  }
+
+  /* Solid round-ended button, shaped like one bar */
+  .bar-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-weight: 600;
+    background: var(--color-paper);
+    color: var(--color-ground);
+    cursor: pointer;
+  }
+
+  .bar-button:hover {
+    background: var(--color-bar-4);
+  }
+
+  /* A date or label on the left, details on the right, hairline above */
+  .row {
+    display: grid;
+    gap: 4px 48px;
+    padding-block: 24px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  @media (min-width: 768px) {
+    .row {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
   }
 }
