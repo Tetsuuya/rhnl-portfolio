@@ -1,9 +1,13 @@
 import { supabase } from './supabaseClient';
 import type { Experience } from '../data/experience';
 import { fallbackExperienceData } from '../data/experience';
+import { siteData } from '../data/siteData';
 import { createRequestCache } from '../utils/requestCache';
 
 const experienceCache = createRequestCache<Experience[]>();
+
+/** Saved when the site was built, so it's there before the database answers */
+export const savedExperience: Experience[] | null = siteData?.experience ?? null;
 
 export const experienceService = {
   /**
@@ -25,8 +29,8 @@ export const experienceService = {
         .order('id', { ascending: false });
 
       if (error) {
-        console.warn('Failed to fetch from Supabase experience table, using static fallback:', error.message);
-        return fallbackExperienceData;
+        console.warn('Failed to fetch from Supabase experience table, using saved data:', error.message);
+        return savedExperience ?? fallbackExperienceData;
       }
 
       if (!data || data.length === 0) {
@@ -36,7 +40,7 @@ export const experienceService = {
       return data as Experience[];
     } catch (err) {
       console.error('Error fetching experience from Supabase:', err);
-      return fallbackExperienceData;
+      return savedExperience ?? fallbackExperienceData;
     }
   },
 

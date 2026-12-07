@@ -10,12 +10,16 @@ const LOGO_IDS: Record<string, string> = {
   'c++': 'cplusplus',
   'c#': 'csharp',
   java: 'openjdk',
+  php: 'php',
+  html: 'html5',
+  css: 'css3',
   react: 'react',
   'react.js': 'react',
   'next.js': 'nextdotjs',
   'tailwind css': 'tailwindcss',
   trpc: 'trpc',
   laravel: 'laravel',
+  codeigniter: 'codeigniter',
   django: 'django',
   fastapi: 'fastapi',
   flask: 'flask',
@@ -26,10 +30,15 @@ const LOGO_IDS: Record<string, string> = {
   firebase: 'firebase',
   docker: 'docker',
   aws: 'amazonaws',
+  cloudflare: 'cloudflare',
+  'microsoft azure': 'microsoftazure',
+  azure: 'microsoftazure',
   vercel: 'vercel',
   git: 'git',
   github: 'github',
   notion: 'notion',
+  huggingface: 'huggingface',
+  'hugging face': 'huggingface',
   figma: 'figma',
   'adobe illustrator': 'adobeillustrator',
   'adobe photoshop': 'adobephotoshop',
@@ -46,7 +55,13 @@ const TechLogo = ({ name, icon, className = '' }: { name: string; icon: string; 
           <use href={`${sprite}#${id}`} />
         </svg>
       ) : icon.trim().toLowerCase().startsWith('<svg') ? (
-        <span className="w-full h-full [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: sanitizeSvg(icon) }} />
+        // Filled in by the browser: cleaning the SVG needs a DOM, which the prerender doesn't have
+        <span
+          className="w-full h-full [&>svg]:w-full [&>svg]:h-full"
+          ref={(el) => {
+            if (el) el.innerHTML = sanitizeSvg(icon);
+          }}
+        />
       ) : (
         icon && <img src={icon} alt="" className="w-full h-full object-contain" />
       )}

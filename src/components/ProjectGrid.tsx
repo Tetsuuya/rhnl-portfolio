@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Project } from '../data/projects';
+import { siteData } from '../data/siteData';
 import { firstSentence } from '../utils/firstSentence';
 
 const GRID = 'grid gap-x-8 gap-y-12 grid-cols-[repeat(auto-fill,minmax(min(100%,420px),1fr))]';
@@ -8,6 +9,10 @@ const SHOT = 'block w-full aspect-[2.04] rounded-lg border border-bar-1 bg-line/
 // Home page: three across on computers, with screenshots sized so two rows fit one screen
 const FIT_GRID = `${GRID} lg:grid-cols-3 lg:gap-y-7`;
 const FIT_SHOT = `${SHOT} lg:aspect-auto lg:h-[clamp(150px,calc((100svh-590px)/2),185px)]`;
+
+// How wide the screenshots show, so browsers can pick the right copy
+const SIZES = '(min-width: 62rem) 584px, calc(100vw - 48px)';
+const FIT_SIZES = '(min-width: 64rem) 380px, (min-width: 62rem) 460px, calc(100vw - 48px)';
 
 const isGitHub = (url: string) => /^https?:\/\/(www\.)?github\.com\//.test(url);
 
@@ -56,7 +61,9 @@ const ProjectGrid = ({ projects, loading, placeholders = 4, detailed = false, he
           <li key={project.id} className="group relative">
             {project.image ? (
               <img
-                src={project.image}
+                src={siteData?.images[project.image]?.src ?? project.image}
+                srcSet={siteData?.images[project.image]?.srcSet}
+                sizes={detailed ? SIZES : FIT_SIZES}
                 alt=""
                 loading="lazy"
                 decoding="async"

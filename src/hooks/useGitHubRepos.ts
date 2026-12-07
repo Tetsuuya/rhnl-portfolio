@@ -1,55 +1,12 @@
-import { useState, useEffect } from 'react';
-import type { Project } from '../data/projects';
-import { projectService } from '../services/projectService';
+import { useMemo } from 'react';
+import { projectService, savedProjects } from '../services/projectService';
+import { useSiteData } from './useSiteData';
 
-interface UseGitHubReposReturn {
-  repos: Project[];
-  loading: boolean;
-  error: string | null;
-}
+const time = (date?: string) => (date ? new Date(date).getTime() : 0);
 
-export const useGitHubRepos = (): UseGitHubReposReturn => {
-  const [repos, setRepos] = useState<Project[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let isMounted = true;
-    const loadProjects = async () => {
-      try {
-        setLoading(true);
-        const data = await projectService.fetchProjects();
-        if (isMounted) {
-          // Sort by updated_at descending
-          const sorted = [...data].sort(
-            (a, b) => {
-              const aTime = a.updated_at ? new Date(a.updated_at).getTime() : 0;
-              const bTime = b.updated_at ? new Date(b.updated_at).getTime() : 0;
-              return bTime - aTime;
-            }
-          );
-          setRepos(sorted);
-          setError(null);
-        }
-      } catch (err: any) {
-        if (isMounted) {
-          setError(err.message || 'Failed to load projects');
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    };
-
-    loadProjects();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
+/** All projects, newest first */
+export const useGitHubRepos = () => {
+  const { items, loading, error } = useSiteData(projectService.fetchProjects, savedProjects);
+  const repos = useMemo(() => [...items].sort((a, b) => time(b.updated_at) - time(a.updated_at)), [items]);
   return { repos, loading, error };
 };
-
-

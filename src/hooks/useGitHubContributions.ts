@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { siteData } from '../data/siteData';
 
 const GITHUB_USERNAME = 'Tetsuuya';
 
@@ -15,10 +16,11 @@ interface GitHubContributions {
 
 /**
  * Fetches GitHub contributions for the last year.
- * `total` stays null while loading or if the request fails, so callers can hide the tile.
+ * `total` starts as the count saved when the site was built. Without one, it stays null until the
+ * request succeeds, so callers can hide the tile.
  */
 export const useGitHubContributions = (): GitHubContributions => {
-  const [data, setData] = useState<GitHubContributions>({ total: null, days: [] });
+  const [data, setData] = useState<GitHubContributions>({ total: siteData?.contributions ?? null, days: [] });
 
   useEffect(() => {
     let isMounted = true;

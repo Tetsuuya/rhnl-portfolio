@@ -1,6 +1,7 @@
 import { supabase } from './supabaseClient';
 import type { TechItem } from '../data/techStack';
 import { techStackData } from '../data/techStack';
+import { siteData } from '../data/siteData';
 import { createRequestCache } from '../utils/requestCache';
 
 const techStackCache = createRequestCache<TechItem[]>();
@@ -28,6 +29,9 @@ function mapToDB(tech: Omit<TechItem, 'id'> & { id?: number }): any {
   return dbTech;
 }
 
+/** Saved when the site was built, so it's there before the database answers */
+export const savedTechStack: TechItem[] | null = siteData?.techStack.map(mapFromDB) ?? null;
+
 export const techStackService = {
   /**
    * Fetches all tech items from Supabase.
@@ -48,8 +52,8 @@ export const techStackService = {
         .order('id', { ascending: true });
 
       if (error) {
-        console.warn('Failed to fetch from Supabase tech_stack table, using static fallback:', error.message);
-        return techStackData;
+        console.warn('Failed to fetch from Supabase tech_stack table, using saved data:', error.message);
+        return savedTechStack ?? techStackData;
       }
 
       if (!data || data.length === 0) {
@@ -59,7 +63,7 @@ export const techStackService = {
       return data.map(mapFromDB);
     } catch (err) {
       console.error('Error fetching tech stack from Supabase:', err);
-      return techStackData;
+      return savedTechStack ?? techStackData;
     }
   },
 

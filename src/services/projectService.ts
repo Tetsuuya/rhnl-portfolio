@@ -1,7 +1,9 @@
 import { supabase } from './supabaseClient';
 import type { Project } from '../data/projects';
 import { projectsData } from '../data/projects';
+import { siteData } from '../data/siteData';
 import { createRequestCache } from '../utils/requestCache';
+import { shrinkImage } from '../utils/shrinkImage';
 
 const projectsCache = createRequestCache<Project[]>();
 
@@ -44,19 +46,23 @@ function mapToDB(proj: Omit<Project, 'id'> & { id?: number }): any {
   return dbProj;
 }
 
+/** Saved when the site was built, so it's there before the database answers */
+export const savedProjects: Project[] | null = siteData?.projects.map(mapFromDB) ?? null;
+
 export const projectService = {
   /**
-   * Uploads an image file to Supabase Storage (bucket: project-images)
+   * Shrinks an image file, uploads it to Supabase Storage (bucket: project-images)
    * and returns the public URL.
    */
-  async uploadImage(file: File): Promise<string> {
+  async uploadImage(original: File): Promise<string> {
+    const file = await shrinkImage(original);
     const fileExt = file.name.split('.').pop();
     const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${fileExt}`;
     const filePath = `projects/${fileName}`;
 
     const { error: uploadError } = await supabase.storage
       .from('project-images')
-      .upload(filePath, file, { upsert: false });
+      .upload(filePath, file, { upsert: false, cacheControl: '31536000' }); // Names are unique, so browsers can keep it
 
     if (uploadError) {
       throw new Error(`Image upload failed: ${uploadError.message}`);
@@ -89,8 +95,8 @@ export const projectService = {
         .order('updated_at', { ascending: false });
 
       if (error) {
-        console.warn('Failed to fetch from Supabase projects table, using static fallback:', error.message);
-        return projectsData;
+        console.warn('Failed to fetch from Supabase projects table, using saved data:', error.message);
+        return savedProjects ?? projectsData;
       }
 
       if (!data || data.length === 0) {
@@ -101,7 +107,7 @@ export const projectService = {
       return data.map(mapFromDB);
     } catch (err) {
       console.error('Error fetching projects from Supabase:', err);
-      return projectsData;
+      return savedProjects ?? projectsData;
     }
   },
 
