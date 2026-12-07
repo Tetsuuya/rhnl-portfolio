@@ -8,3 +8,9 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/in/rhenel-jhon-sajol-360275324/',
   instagram: 'https://www.instagram.com/rhnl.s/',
 } as const;
+
+// Home page projects: these always show, even when they aren't marked featured in admin.
+export const ALWAYS_ON_HOME: string[] = ['EHCo'];
+
+// These come first on the home page, in this order. Other featured projects follow.
+export const HOME_ORDER: string[] = ['Spark', 'Trailguide', 'EHCo'];
